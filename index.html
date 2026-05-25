@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bolão da Copa — Regras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tektur:wght@700&family=Sora:wght@400;700&family=Cascadia+Code&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0A0A0A;
+    --card: #0F0F0F;
+    --card-alt: #141414;
+    --border: #1A1A1A;
+    --accent: #39D51F;
+    --accent-hover: #2DB518;
+    --text: #EDE8DF;
+    --text-muted: #7A7060;
+    --text-subtle: #3A352C;
+    --success: #3CE600;
+    --error: #E53E3E;
+    --warning: #E3B341;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sora', 'Segoe UI', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ─────────────────────────────────────────────────────────────── */
+  .hero {
+    padding: 64px 40px 48px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(57,213,31,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'Tektur', 'Segoe UI Black', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .hero-title {
+    font-family: 'Tektur', 'Segoe UI Black', sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+  .hero-title span { color: var(--accent); }
+  .hero-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+  }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: var(--text);
+    font-family: 'Tektur', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 4px;
+    transition: background 0.15s;
+  }
+  .hero-cta:hover { background: var(--accent-hover); }
+
+  /* ── CONTENT WRAPPER ──────────────────────────────────────────────────── */
+  .content {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+  }
+
+  /* ── SECTION ──────────────────────────────────────────────────────────── */
+  .section {
+    padding-top: 48px;
+  }
+  .section-eyebrow {
+    font-family: 'Tektur', 'Segoe UI Black', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-family: 'Tektur', 'Segoe UI Black', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 48px 0 0;
+  }
+
+  /* ── PREMIOS ──────────────────────────────────────────────────────────── */
+  .prize-entry {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .prize-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+  .prize-rank {
+    font-family: 'Tektur', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    width: 20px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .prize-bar-wrap {
+    flex: 1;
+    background: var(--card);
+    border-radius: 4px;
+    height: 8px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .prize-bar {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 4px;
+    transition: width 1s ease;
+  }
+  .prize-pct {
+    font-family: 'Tektur', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    width: 36px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .prize-val {
+    font-family: 'Cascadia Code', 'Consolas', monospace;
+    font-size: 13px;
+    color: var(--text);
+    width: 70px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* ── PONTUAÇÃO ────────────────────────────────────────────────────────── */
+  .score-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  @media (max-width: 560px) { .score-grid { grid-template-columns: 1fr; } }
+
+  .score-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .score-card.highlight {
+    border-color: rgba(57,213,31,0.25);
+    background: rgba(57,213,31,0.04);
+  }
+  .score-card-info { flex: 1; }
+  .score-card-label {
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .score-card-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+  .score-badge {
+    font-family: 'Tektur', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* ── REGRAS ESPECIAIS ─────────────────────────────────────────────────── */
+  .rules-list { display: flex; flex-direction: column; gap: 12px; }
+  .rule-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .rule-title {
+    font-family: 'Tektur', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .rule-body {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .rule-body strong { color: var(--text); font-weight: 700; }
+
+  /* ── PALPITES OCULTOS ─────────────────────────────────────────────────── */
+  .hidden-callout {
+    background: rgba(57,213,31,0.06);
+    border: 1px solid rgba(57,213,31,0.2);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-top: 8px;
+  }
+  .hidden-callout-title {
+    font-family: 'Tektur', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .hidden-callout-body {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── FOOTER ───────────────────────────────────────────────────────────── */
+  .page-footer {
+    margin-top: 64px;
+    padding: 24px 0 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-brand {
+    font-family: 'Tektur', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text-subtle);
+    text-transform: uppercase;
+  }
+  .footer-link {
+    font-family: 'Cascadia Code', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+  .footer-link:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div style="max-width:780px; margin:0 auto; padding: 0 0;">
+    <div class="hero-eyebrow">DEA Design · Temporada 2026</div>
+    <h1 class="hero-title">Bolão da<br><span>Copa</span></h1>
+    <p class="hero-sub">Participação gratuita · Top 3 premiados pela DEA Design · Palpites revelados ao início de cada partida</p>
+    <a href="https://bolaodacopa.ai/convite/B16E1B65" class="hero-cta" target="_blank">
+      Entrar no Bolão →
+    </a>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- PREMIAÇÃO -->
+  <div class="section">
+    <div class="section-eyebrow">Distribuição de Prêmios</div>
+
+    <p class="prize-entry" style="margin-bottom:16px;">Premiação oferecida pela DEA Design. Os detalhes finais serão divulgados em breve.</p>
+
+    <div class="prize-row">
+      <div class="prize-rank">1</div>
+      <div class="prize-bar-wrap"><div class="prize-bar" style="width:60%"></div></div>
+      <div class="prize-pct" style="color:var(--text)">1º Lugar</div>
+    </div>
+    <div class="prize-row">
+      <div class="prize-rank">2</div>
+      <div class="prize-bar-wrap"><div class="prize-bar" style="width:50%; opacity:0.6"></div></div>
+      <div class="prize-pct" style="color:var(--text)">2º Lugar</div>
+    </div>
+    <div class="prize-row">
+      <div class="prize-rank">3</div>
+      <div class="prize-bar-wrap"><div class="prize-bar" style="width:35%; opacity:0.35"></div></div>
+      <div class="prize-pct" style="color:var(--text)">3º Lugar</div>
+    </div>
+
+    <p style="font-size:11px; color:var(--text-subtle); margin-top:8px;">Participação gratuita. Prêmios a definir.</p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- PONTUAÇÃO -->
+  <div class="section">
+    <div class="section-eyebrow">Tabela de Pontuação</div>
+    <div class="section-title">Como pontuar</div>
+
+    <p style="font-size:13px; color:var(--text-muted); line-height:1.7; margin-bottom:20px;">A plataforma calcula a pontuação automaticamente de acordo com o quanto seu palpite estava certo — considerando vencedor, saldo de gols e placar exato. Os palpites de campeão e vice-campeão do torneio acrescentam pontos bônus ao saldo total.</p>
+
+    <div class="score-grid">
+      <div class="score-card highlight" style="grid-column: span 2;">
+        <div class="score-card-info">
+          <div class="score-card-label">Placar exato</div>
+          <div class="score-card-desc">Pontuação máxima — acertou tudo</div>
+        </div>
+        <div class="score-badge">25 pts</div>
+      </div>
+
+      <div class="score-card" style="grid-column: span 2;">
+        <div class="score-card-info">
+          <div class="score-card-label">Apenas resultado correto</div>
+          <div class="score-card-desc">Acertou quem ganhou ou empate</div>
+        </div>
+        <div class="score-badge">10 pts</div>
+      </div>
+
+      <div class="score-card highlight" style="grid-column: span 2;">
+        <div class="score-card-info">
+          <div class="score-card-label">Bônus: Campeão correto</div>
+          <div class="score-card-desc">Acertou o campeão do torneio</div>
+        </div>
+        <div class="score-badge">100 pts</div>
+      </div>
+
+      <div class="score-card" style="grid-column: span 2;">
+        <div class="score-card-info">
+          <div class="score-card-label">Bônus: Vice correto</div>
+          <div class="score-card-desc">Acertou o vice-campeão do torneio</div>
+        </div>
+        <div class="score-badge">50 pts</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- REGRAS ESPECIAIS -->
+  <div class="section">
+    <div class="section-eyebrow">Regras Especiais</div>
+    <div class="section-title">Situações & critérios</div>
+
+    <div class="rules-list">
+      <div class="rule-item">
+        <div class="rule-title">Prazo para palpites</div>
+        <div class="rule-body">Até <strong>1 minuto antes do início de cada partida.</strong></div>
+      </div>
+
+      <div class="rule-item">
+        <div class="rule-title">Jogos de Mata-Mata</div>
+        <div class="rule-body">Vale o placar do tempo regulamentar (90 min). <strong>Gols na prorrogação e pênaltis não contam.</strong> Se terminar 1×1 nos 90 min e for para pênaltis, o resultado considerado é <strong>1×1.</strong></div>
+      </div>
+
+      <div class="rule-item">
+        <div class="rule-title">Jogos Adiados</div>
+        <div class="rule-body">Palpites continuam válidos. Novos palpites ou alterações não são permitidos após o início do jogo remarcado. Se cancelado, os palpites são anulados.</div>
+      </div>
+
+      <div class="rule-item">
+        <div class="rule-title">WO (Walkover)</div>
+        <div class="rule-body">Jogos definidos por WO (3×0) contam como resultado real. Palpites são calculados normalmente com base no placar de <strong>3×0.</strong></div>
+      </div>
+
+      <div class="rule-item">
+        <div class="rule-title">Critérios de Desempate</div>
+        <div class="rule-body">Em caso de empate no total de pontos, em ordem: <strong>1)</strong> Acervo e campeão · <strong>2)</strong> Placares exatos acertados (25 pts) · <strong>3)</strong> Acertos de vencedor + gols do vencedor (18 pts) · <strong>4)</strong> Acertos de vencedor + diferença de gols (15 pts) · <strong>5)</strong> Acertos de resultado (10 pts).</div>
+      </div>
+    </div>
+
+    <div class="hidden-callout" style="margin-top:16px;">
+      <div class="hidden-callout-title">Palpites Ocultos</div>
+      <div class="hidden-callout-body">Os palpites dos outros participantes ficam <strong>totalmente ocultos</strong> enquanto a partida não começa. São revelados quando o jogo entra em andamento ou termina.</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="page-footer">
+    <div class="footer-brand">DEA Design · Bolão da Copa 2026</div>
+    <a href="https://bolaodacopa.ai/convite/B16E1B65" class="footer-link" target="_blank">bolaodacopa.ai/convite/B16E1B65</a>
+  </div>
+
+</div>
+
+</body>
+</html>
